@@ -31,7 +31,7 @@ export async function onRequest(context) {
     let html = await res.text();
     // 注入语言包：只需一行，游戏启动时会自己接管
     const tag = '<script src="' + PACK + '"></scr' + 'ipt>';
-    html = html.replace(/<script[^>]*static\.itch\.io[^>]*>\s*<\/script>/gi, '');
+    html = html.split('<script defer src="https://static.itch.io/htmlgame.js" type="text/javascript"></script>').join('');
     html = html.replace('</head>', tag + '</head>');
     return new Response(html, {
       status: res.status,
