@@ -54,6 +54,7 @@ export default {
 
     // 其余资源（js/css/assets）原样透传
     const headers = new Headers(res.headers);
+    headers.delete('permissions-policy');
     headers.set('access-control-allow-origin', '*');
     return new Response(res.body, { status: res.status, headers });
   },

@@ -42,6 +42,7 @@ export async function onRequest(context) {
   }
 
   const headers = new Headers(res.headers);
+  headers.delete('permissions-policy');
   headers.set('access-control-allow-origin', '*');
   return new Response(res.body, { status: res.status, headers });
 }
