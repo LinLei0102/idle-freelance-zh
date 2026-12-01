@@ -39,6 +39,18 @@ export default {
       });
     }
 
+    // 游戏脚本：把 ITCH_PAGE_URL 置空，否则切语言会跳回 itch.io
+    if (type.includes('javascript') || path.endsWith('.js')) {
+      let js = await res.text();
+      const before = js;
+      js = js.replace('ITCH_PAGE_URL:"https://sezl.itch.io/idle-freelance"', 'ITCH_PAGE_URL:""');
+      const h2 = new Headers(res.headers);
+      h2.set('access-control-allow-origin', '*');
+      h2.set('cache-control', 'public, max-age=300');
+      if (js !== before) h2.set('x-zh-patched', '1');
+      return new Response(js, { status: res.status, headers: h2 });
+    }
+
     // 其余资源（js/css/assets）原样透传
     const headers = new Headers(res.headers);
     headers.set('access-control-allow-origin', '*');

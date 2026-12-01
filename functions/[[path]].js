@@ -32,6 +32,15 @@ export async function onRequest(context) {
     });
   }
 
+  if (type.includes('javascript') || path.endsWith('.js')) {
+    let js = await res.text();
+    js = js.replace('ITCH_PAGE_URL:"https://sezl.itch.io/idle-freelance"', 'ITCH_PAGE_URL:""');
+    const h2 = new Headers(res.headers);
+    h2.set('access-control-allow-origin', '*');
+    h2.set('cache-control', 'public, max-age=300');
+    return new Response(js, { status: res.status, headers: h2 });
+  }
+
   const headers = new Headers(res.headers);
   headers.set('access-control-allow-origin', '*');
   return new Response(res.body, { status: res.status, headers });
