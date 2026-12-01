@@ -287,6 +287,8 @@ tail = ''';
         if (!e || typeof e.chore !== "string" || typeof e.blurb !== "string") return;
         var t = m[e.chore + "|" + e.blurb];
         if (t) { e.chore = t[0]; e.blurb = t[1]; }
+        var nm = (DATA_LABELS.lodgingMessNames || {})[e.name];
+        if (nm) e.name = nm;
       };
       if (Array.isArray(container)) { for (var i = 0; i < container.length; i++) visit(container[i]); }
       else { for (var k in container) visit(container[k]); }

@@ -2821,5 +2821,22 @@
   "Ring of the Wearing Drip": "滴水磨石之戒",
   "Drip by Drip": "一滴一滴",
   "Water wears down stone, given time.": "只要时间够，水能磨穿石头。"
+ },
+ "lodgingMessNames": {
+  "Cobwebs": "蛛网",
+  "Boarded Window": "封死的窗",
+  "Cracked Plaster": "开裂的灰墙",
+  "Junk Pile": "杂物堆",
+  "Rat Hole": "鼠洞",
+  "Rotten Boards": "烂木板",
+  "Grime": "污垢",
+  "Roots": "树根",
+  "Rubble": "碎石",
+  "Standing Water": "积水",
+  "Dust": "积尘",
+  "Cold Lamp": "冰冷的灯",
+  "Snow Drift": "积雪堆",
+  "Old Rushes": "旧灯芯草",
+  "Cold Fire Basket": "冷掉的火盆"
  }
 }
