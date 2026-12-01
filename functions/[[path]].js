@@ -34,7 +34,7 @@ export async function onRequest(context) {
 
   if (type.includes('javascript') || path.endsWith('.js')) {
     let js = await res.text();
-    js = js.replace('ITCH_PAGE_URL:"https://sezl.itch.io/idle-freelance"', 'ITCH_PAGE_URL:""');
+    js = js.split('https://sezl.itch.io/idle-freelance').join('');
     const h2 = new Headers(res.headers);
     h2.set('access-control-allow-origin', '*');
     h2.set('cache-control', 'public, max-age=300');
