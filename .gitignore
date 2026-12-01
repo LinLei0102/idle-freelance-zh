@@ -1,0 +1,23 @@
+# 游戏本体（版权归作者 Sezl，不随仓库分发）
+game/
+orig/
+tmp/
+
+# 构建中间产物与缓存
+build/
+*.log
+tmpout.txt
+
+# 截图（体积大，按需单独保留）
+screenshots/*.png
+!screenshots/title-final-zh.png
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,21 @@
+{
+ "glasshouse.hover.tapState": "{run} 个运行中 · {dry} 个缺水",
+ "glasshouse.hover.section": "第 {s} 段 · 第 {from}–{to} 列",
+ "glasshouse.hover.picksAt": "按{when}采摘",
+ "glasshouse.hover.picksRipe": "一熟就采",
+ "glasshouse.hover.idle": "未运行",
+ "glasshouse.hover.crate": "{n} / {holds}",
+ "glasshouse.hover.crateXp": "倒空时给农耕经验 +{xp}",
+ "glasshouse.hover.marked": "{n} 个盆标记为复播",
+ "glasshouse.hover.paid": "已付到 {span}之后",
+ "glasshouse.hover.pace": "按你 {pace}% 的速度收获",
+ "glasshouse.panel.harvest.sizeAtPip": "皮普的农耕页，{cost} 金币。",
+ "glasshouse.panel.gardener.atPip": "在皮普的杂货铺农耕页雇用他。",
+ "glasshouse.panel.harvest.worker": "滑车 {n}",
+ "glasshouse.panel.harvest.span": "{from}–{to}",
+ "glasshouse.reach.missOn": "在{holder}上：够不到",
+ "glasshouse.reach.missHigh": "悬空位置：够不到",
+ "glasshouse.reach.missBeside": "不在它的列范围内",
+ "glasshouse.reach.missSlot": "水龙头没有空余接口",
+ "glasshouse.reach.missTap": "没有挂水龙头"
+}

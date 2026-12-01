@@ -1,0 +1,12 @@
+{
+ "itemCard.compare.comesOff": "{item}会被脱下：这把武器需要双手。",
+ "itemCard.compare.loses": "失去{name}",
+ "itemCard.compare.interval": "攻击速度",
+ "itemCard.compare.hit": "命中率",
+ "itemCard.compare.defence": "防御",
+ "itemCard.compare.attack": "攻击加成",
+ "itemCard.compare.strength": "力量加成",
+ "itemCard.compare.ranged": "远程加成",
+ "itemCard.compare.magic": "魔法加成",
+ "itemCard.compare.block": "格挡率"
+}

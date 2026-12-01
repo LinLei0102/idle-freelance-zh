@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 14" width="60" height="42">
+  <!-- ESPAÑOL (LATINOAMÉRICA), THE TITLE SCREEN'S LANGUAGE BUTTON.
+       Upstream ships no artwork for es-419, so the button fell back to a
+       broken image. A globe rather than a national flag: the locale covers
+       a whole continent of Spanish speakers who share no single flag.
+       Drawn to the same 10:7 button box as the others, with the meridian
+       arcs kept coarse so they still read at 48 pixels wide. -->
+  <rect width="20" height="14" fill="#1b2a44"/>
+  <rect width="20" height="14" fill="none" stroke="#0d1626" stroke-width="0.5"/>
+  <circle cx="10" cy="7" r="4.4" fill="#3f6ea8"/>
+  <circle cx="10" cy="7" r="4.4" fill="none" stroke="#cfe0f2" stroke-width="0.55"/>
+  <ellipse cx="10" cy="7" rx="2.1" ry="4.4" fill="none" stroke="#cfe0f2" stroke-width="0.45"/>
+  <ellipse cx="10" cy="7" rx="4.4" ry="1.7" fill="none" stroke="#cfe0f2" stroke-width="0.45"/>
+  <path d="M5.6 7 H14.4" stroke="#cfe0f2" stroke-width="0.45"/>
+</svg>
