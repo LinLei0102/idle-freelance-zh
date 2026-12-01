@@ -30,7 +30,8 @@ export default {
     // 只改 HTML：在 </head> 前插入语言包 + 一句字体栈
     if (type.includes('text/html')) {
       let html = await res.text();
-      const inject = '<link rel="stylesheet" href="data:text/css," onerror="">' +
+      const guard = "<script>/* 在游戏脚本之前安装守卫：FreelanceConfig 一旦被赋值，就把 itch 页面地址抹掉；   同时拦截点击，任何指向 itch 商店页的跳转都不生效。 */(function(){  var blank=function(c){try{if(c&&typeof c==='object'){c.ITCH_PAGE_URL='';c.itchPageUrl='';}}catch(e){}return c;};  var cur=window.FreelanceConfig;  try{Object.defineProperty(window,'FreelanceConfig',{configurable:true,get:function(){return cur;},set:function(v){cur=blank(v);}});}catch(e){}  var tick=setInterval(function(){if(window.FreelanceConfig&&window.FreelanceConfig.ITCH_PAGE_URL){blank(window.FreelanceConfig);}},300);  setTimeout(function(){clearInterval(tick);},120000);  document.addEventListener('click',function(ev){    var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;    if(!a)return;var h=a.getAttribute('href')||'';    if(h.indexOf('sezl.itch.io/idle-freelance')>=0&&h.indexOf('/devlog')<0){ev.preventDefault();ev.stopPropagation();}  },true);})();</script>";
+      const inject = guard + '<link rel="stylesheet" href="data:text/css," onerror="">' +
         '<script src="' + PACK + '"></scr' + 'ipt>';
       html = html.replace('</head>', inject + '</head>');
       return new Response(html, {
