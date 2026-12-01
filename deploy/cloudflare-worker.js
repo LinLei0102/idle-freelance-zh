@@ -11,6 +11,18 @@ export default {
     let path = url.pathname.replace(/^\/+/, '');
     if (path === '') path = 'index.html';
 
+    // 语言包自带的国旗资源与 favicon 由本代理补齐（游戏目录里没有）
+    if (path === 'favicon.ico') {
+      return new Response(null, { status: 204 });
+    }
+    if (path === 'zh.svg') {
+      const flag = await fetch('https://cdn.jsdelivr.net/gh/LinLei0102/idle-freelance-zh@main/patch/zh.svg', { cf: { cacheEverything: true } });
+      const h = new Headers(flag.headers);
+      h.set('content-type', 'image/svg+xml');
+      h.set('cache-control', 'public, max-age=86400');
+      return new Response(flag.body, { status: flag.status, headers: h });
+    }
+
     const upstream = UPSTREAM + path;
     const res = await fetch(upstream, { cf: { cacheEverything: true } });
     const type = res.headers.get('content-type') || '';
