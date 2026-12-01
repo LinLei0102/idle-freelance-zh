@@ -1,0 +1,6 @@
+name = "idle-freelance-zh"
+main = "deploy/cloudflare-worker.js"
+compatibility_date = "2024-11-01"
+
+# Cloudflare Workers 的 Git 集成会执行 `npx wrangler deploy`，
+# 因此需要本文件告诉它入口在哪。deploy/cloudflare-worker.js 是代理 + 注入实现。
