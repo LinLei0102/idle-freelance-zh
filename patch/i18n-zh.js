@@ -650,6 +650,8 @@
     [/Needs no logs\./g, "不需要柴火。"], [/Food burns (\d+)% more often\./g, "食物烧糊的概率高 $1%。"],
     [/Cooked Food/g, "熟食"], [/Melee/g, "近战"], [/Elite/g, "精英"],
     [/SUPPLY/g, "补给"], [/BOUNTY/g, "悬赏"], [/HUNT/g, "狩猎"], [/COMMISSION/g, "定制"],
+    [/Supply/g, "补给"], [/Bounty/g, "悬赏"], [/Hunt/g, "狩猎"], [/Commission/g, "定制"],
+    [/Lure/g, "引诱"], [/Stockade/g, "清剿"],
     [/LURE/g, "引诱"], [/STOCKADE/g, "清剿"],
     [/Stolen Steel/g, "偷来的钢"], [/Dirty Cut/g, "肮脏的一刀"], [/Bestiary/g, "图鉴"], [/Brambleton/g, "布兰布尔顿"], [/Willow Crossing/g, "柳木渡口"], [/Willow Brook/g, "柳溪"],
     [/Hollow Thicket/g, "空心灌木丛"], [/Deadman's Drop/g, "亡者断崖"], [/Deadman’s Drop/g, "亡者断崖"],
@@ -673,7 +675,7 @@
     var t = text;
     for (var i = 0; i < INLINE_RULES.length; i++) t = t.replace(INLINE_RULES[i][0], INLINE_RULES[i][1]);
     /* 中文名后面跟的英文复数 s：只在汉字 + s + 句号/空格 时去掉 */
-    t = t.replace(/([一-鿿])s(?=[。\s])/g, "$1");
+    t = t.replace(/([一-鿿])s(?=[。\s.．])/g, "$1");
     for (var pk in PLACE_ZH) {
       if (t.indexOf(pk) >= 0) t = t.split(pk).join(PLACE_ZH[pk]);
     }
