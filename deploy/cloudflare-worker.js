@@ -15,6 +15,13 @@ export default {
     if (path === 'favicon.ico') {
       return new Response(null, { status: 204 });
     }
+    // itch 的嵌入包裹脚本：会把页面导航到 itch.io/embed-hotlink，直接替换成空实现
+    if (path.endsWith('htmlgame.js')) {
+      return new Response('/* stubbed by idle-freelance-zh: itch 嵌入脚本已移除 */', {
+        status: 200,
+        headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=86400' },
+      });
+    }
     if (path.endsWith('zh.svg')) {
       const flag = await fetch('https://cdn.jsdelivr.net/gh/LinLei0102/idle-freelance-zh@main/patch/zh.svg', { cf: { cacheEverything: true } });
       const h = new Headers(flag.headers);
