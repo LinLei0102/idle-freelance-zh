@@ -42,6 +42,8 @@ export default {
   window.open=function(u){var s=String(u||'');if(s.indexOf('sezl.itch.io')>=0)return null;return rawOpen.apply(window,arguments);};  setTimeout(function(){clearInterval(tick);},120000);  document.addEventListener('click',function(ev){    var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;    if(!a)return;var h=a.getAttribute('href')||'';    if(h.indexOf('sezl.itch.io/idle-freelance')>=0&&h.indexOf('/devlog')<0){ev.preventDefault();ev.stopPropagation();}  },true);})();</script>";
       const inject = guard + '<link rel="stylesheet" href="data:text/css," onerror="">' +
         '<script src="' + PACK + '"></scr' + 'ipt>';
+      // 去掉 itch 的嵌入包裹脚本（static.itch.io/htmlgame.js 会把页面推到 embed-hotlink）
+      html = html.replace(/<script[^>]*static\.itch\.io[^>]*>\s*<\/script>/gi, '');
       html = html.replace('</head>', inject + '</head>');
       return new Response(html, {
         status: res.status,
