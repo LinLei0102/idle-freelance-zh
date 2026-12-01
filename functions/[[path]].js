@@ -1,0 +1,29 @@
+// Cloudflare Pages Functions：把 itch CDN 的游戏代理出来，并注入中文语言包。
+// 仓库不存游戏文件；访问站点根路径即进入中文版游戏。
+
+const UPSTREAM = 'https://html-classic.itch.zone/html/19553766-2555880/';
+const PACK = 'https://cdn.jsdelivr.net/gh/LinLei0102/idle-freelance-zh@main/patch/i18n-zh.js';
+
+export async function onRequest(context) {
+  const url = new URL(context.request.url);
+  let path = url.pathname.replace(/^\/+/, '');
+  if (path === '') path = 'index.html';
+
+  const res = await fetch(UPSTREAM + path, { cf: { cacheEverything: true } });
+  const type = res.headers.get('content-type') || '';
+
+  if (type.includes('text/html')) {
+    let html = await res.text();
+    // 注入语言包：只需一行，游戏启动时会自己接管
+    const tag = '<script src="' + PACK + '"></scr' + 'ipt>';
+    html = html.replace('</head>', tag + '</head>');
+    return new Response(html, {
+      status: res.status,
+      headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' },
+    });
+  }
+
+  const headers = new Headers(res.headers);
+  headers.set('access-control-allow-origin', '*');
+  return new Response(res.body, { status: res.status, headers });
+}

@@ -1,40 +1,42 @@
-# 在线版部署（玩家直接玩中文版）
+# 在线版部署（玩家打开网址即玩）
 
-目标是让玩家打开一个网址就能玩，**不需要下载游戏、不需要装补丁**。
+两种做法，任选其一。**仓库里都不放游戏文件**，只在服务端代理 itch CDN 并注入语言包。
 
-因为 itch 的 CDN 不带 `Access-Control-Allow-Origin`，纯静态页（GitHub Pages）没法在浏览器里
-把游戏内容取过来再注入，所以需要一个**服务端代理**。这里给 Cloudflare Worker 版本（免费额度足够）。
+## 方案 A：Cloudflare Pages（可连接本仓库，推荐）
 
-## 方案 A：Cloudflare Worker（推荐）
+部署后自动跟随仓库更新，玩家访问根路径就是中文版游戏。
 
-特点：仓库里**不存任何游戏文件**，只做运行时代理 + 注入语言包。
+1. Cloudflare Dashboard → Workers & Pages → Create → **Pages** → Connect to Git
+2. 选择仓库 `LinLei0102/idle-freelance-zh`
+3. 构建设置：
+   - Framework preset：**None**
+   - Build command：**留空**
+   - Build output directory：**public**
+4. Save and Deploy，得到 `https://<项目名>.pages.dev`
 
-步骤：
+关键文件：`functions/[[path]].js`
 
-1. 打开 https://dash.cloudflare.com → Workers & Pages → Create → Worker
-2. 把 `deploy/cloudflare-worker.js` 整个粘贴进去，Deploy
-3. 得到一个 `https://<名字>.<账号>.workers.dev` 地址，发给玩家即可
+- 把 `/<path>` 代理到 `https://html-classic.itch.zone/html/19553766-2555880/<path>`
+- 响应是 HTML 时，在 `</head>` 前插入 `<script src=".../patch/i18n-zh.js">`
+- 其余资源透传，并补 `access-control-allow-origin: *`
+- `public/` 故意空着（只有 .keep），让函数接管 `/`，否则静态 index 会先命中
 
-Worker 做的事：
+## 方案 B：Cloudflare Worker（单文件，不连仓库）
 
-- 把 `<workers.dev>/<path>` 转发到 `https://html-classic.itch.zone/html/19553766-2555880/<path>`
-- 若响应是 HTML，在 `</head>` 前插入一行 `<script src=".../patch/i18n-zh.js">`
-- 其余资源原样透传，并补上 `access-control-allow-origin: *`
+1. Workers & Pages → Create → **Worker**
+2. 粘贴 `deploy/cloudflare-worker.js` → Deploy
 
-### 注意
+适合不想让部署跟随仓库更新时使用；改语言包后需要手动重新部署。
 
-- 语言包通过 jsDelivr 拉取（`cdn.jsdelivr.net/gh/LinLei0102/idle-freelance-zh@main/patch/i18n-zh.js`），
-  所以**推送到 main 分支后才会生效**；改了包大约有几分钟 CDN 缓存延迟。
-- 游戏更新（上游换了 `19553766-2555880` 这个构建 ID）时，要改 `UPSTREAM` 常量。
-- 上游如果有防盗链或频控，Worker 会被波及，到时要加缓存或换源。
+## 常见坑
 
-## 方案 B：GitHub Pages（需把游戏文件放进仓库）
-
-把 `game/` 整个目录提交进仓库并开启 Pages。
-技术上可行，但等于**公开分发游戏本体**（美术、音频、代码都归作者 Sezl），仓库体积也会到几十 MB。
-需要你自己判断是否接受；`.gitignore` 目前把 `game/` 排除在外。
+| 坑 | 说明 |
+|---|---|
+| CDN 缓存 | 语言包走 jsDelivr，推送后约几分钟生效；急着看可以给 URL 加 `?v=时间戳` |
+| 构建 ID 变化 | 上游发新版会换 `19553766-2555880`，改 `UPSTREAM` 常量 |
+| 上游防盗链 | 若 itch 加限制，代理会被波及，需要加缓存或换源 |
+| 存档 | 存档在浏览器 localStorage，换域名等于换存档，尽量固定一个域名 |
 
 ## 方案 C：自建服务器
 
-`tools/serve.py` 已经内置同一套逻辑（本地缺文件就去 itch CDN 取），
-放到任意能跑 Python 的机器上，前面加个域名和 HTTPS 即可，做法同 Worker。
+`tools/serve.py` 内置同样的 CDN 回退逻辑，放到任意能跑 Python 的机器 + 域名 HTTPS 即可。
