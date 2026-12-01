@@ -841,5 +841,13 @@
  "Cold Lamp": "冰冷的灯",
  "Snow Drift": "积雪堆",
  "Old Rushes": "旧灯芯草",
- "Cold Fire Basket": "冷掉的火盆"
+ "Cold Fire Basket": "冷掉的火盆",
+ "Enclosed": "箱内",
+ "Take All": "全部取出",
+ "Enclosed in the letter": "信里附带的",
+ "Rewards": "奖励",
+ "Click a piece to take it, or drag it to your bag.": "点击一件取走，或拖进背包。",
+ "Tap a piece to take it into your bag.": "点一下即可收进背包。",
+ "You have taken everything that was in it.": "里面已经空了。",
+ ", taken out of the letter": "，已从信中取出"
 }
