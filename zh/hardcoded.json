@@ -849,5 +849,15 @@
  "Click a piece to take it, or drag it to your bag.": "点击一件取走，或拖进背包。",
  "Tap a piece to take it into your bag.": "点一下即可收进背包。",
  "You have taken everything that was in it.": "里面已经空了。",
- ", taken out of the letter": "，已从信中取出"
+ ", taken out of the letter": "，已从信中取出",
+ "Click to take it, or drag it to your bag.": "点击取走，或拖进背包。",
+ "Tap to take it into your bag.": "点一下收进背包。",
+ "Tatty": "破旧",
+ "Worn": "磨损",
+ "Plain": "朴素",
+ "Fine": "精致",
+ "Fancy": "华丽",
+ "Grand": "华贵",
+ "Drab": "寒酸",
+ "Cosy": "舒适"
 }
