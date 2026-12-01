@@ -1,0 +1,35 @@
+// Idle Freelance 中文在线版 —— Cloudflare Worker 代理
+// 作用：把 itch CDN 的游戏原样代理出来，并在 index.html 里注入中文语言包。
+// 仓库不存任何游戏文件；玩家直接访问 Worker 域名即可玩到中文版。
+
+const UPSTREAM = 'https://html-classic.itch.zone/html/19553766-2555880/';
+const PACK = 'https://cdn.jsdelivr.net/gh/LinLei0102/idle-freelance-zh@main/patch/i18n-zh.js';
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    let path = url.pathname.replace(/^\/+/, '');
+    if (path === '') path = 'index.html';
+
+    const upstream = UPSTREAM + path;
+    const res = await fetch(upstream, { cf: { cacheEverything: true } });
+    const type = res.headers.get('content-type') || '';
+
+    // 只改 HTML：在 </head> 前插入语言包 + 一句字体栈
+    if (type.includes('text/html')) {
+      let html = await res.text();
+      const inject = '<link rel="stylesheet" href="data:text/css," onerror="">' +
+        '<script src="' + PACK + '"></scr' + 'ipt>';
+      html = html.replace('</head>', inject + '</head>');
+      return new Response(html, {
+        status: res.status,
+        headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' },
+      });
+    }
+
+    // 其余资源（js/css/assets）原样透传
+    const headers = new Headers(res.headers);
+    headers.set('access-control-allow-origin', '*');
+    return new Response(res.body, { status: res.status, headers });
+  },
+};
