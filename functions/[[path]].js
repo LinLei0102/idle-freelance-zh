@@ -10,7 +10,7 @@ export async function onRequest(context) {
   if (path === '') path = 'index.html';
 
   if (path === 'favicon.ico') return new Response(null, { status: 204 });
-  if (path === 'zh.svg') {
+  if (path.endsWith('zh.svg')) {
     const flag = await fetch('https://cdn.jsdelivr.net/gh/LinLei0102/idle-freelance-zh@main/patch/zh.svg', { cf: { cacheEverything: true } });
     const h = new Headers(flag.headers);
     h.set('content-type', 'image/svg+xml');
