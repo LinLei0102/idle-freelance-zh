@@ -650,6 +650,7 @@
     [/Needs no logs\./g, "不需要柴火。"], [/Food burns (\d+)% more often\./g, "食物烧糊的概率高 $1%。"],
     [/Cooked Food/g, "熟食"], [/Melee/g, "近战"], [/Elite/g, "精英"],
     [/SUPPLY/g, "补给"], [/BOUNTY/g, "悬赏"], [/HUNT/g, "狩猎"], [/COMMISSION/g, "定制"],
+    [/Tatty/g, "破旧"], [/Shabby/g, "破旧"], [/Rickety/g, "摇摇欲坠"],
     [/Supply/g, "补给"], [/Bounty/g, "悬赏"], [/Hunt/g, "狩猎"], [/Commission/g, "定制"],
     [/Lure/g, "引诱"], [/Stockade/g, "清剿"],
     [/LURE/g, "引诱"], [/STOCKADE/g, "清剿"],
