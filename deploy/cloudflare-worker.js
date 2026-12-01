@@ -43,7 +43,12 @@ export default {
       const inject = guard + '<link rel="stylesheet" href="data:text/css," onerror="">' +
         '<script src="' + PACK + '"></scr' + 'ipt>';
       // 去掉 itch 的嵌入包裹脚本（static.itch.io/htmlgame.js 会把页面推到 embed-hotlink）
-      html = html.split('<script defer src="https://static.itch.io/htmlgame.js" type="text/javascript"></script>').join('');
+      var hk = html.indexOf('htmlgame.js');
+      if (hk > -1) {
+        var hs = html.lastIndexOf('<script', hk);
+        var he = html.indexOf('</script>', hk);
+        if (hs > -1 && he > hs) html = html.slice(0, hs) + html.slice(he + 9);
+      }
       html = html.replace('</head>', inject + '</head>');
       return new Response(html, {
         status: res.status,
